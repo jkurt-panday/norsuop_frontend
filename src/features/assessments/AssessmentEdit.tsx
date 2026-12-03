@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router";
 import { ArrowLeft, Mail, Printer, RefreshCw, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ApiError, apiUrl } from "../../api/client";
+import { escapeHtml } from "@/lib/escapeHtml";
 import {
   getAssessmentPrintSoaUrl,
   emailAssessmentSoa,
@@ -86,14 +87,6 @@ function Detail({ label, value }: { label: string; value?: string | null }) {
       </p>
     </div>
   );
-}
-
-function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
 }
 
 export function AssessmentEdit() {
@@ -652,6 +645,7 @@ export function AssessmentEdit() {
               <div className="overflow-hidden rounded-xl border border-border">
                 <iframe
                   title="Email preview"
+                  sandbox=""
                   srcDoc={emailPreviewHtml}
                   className="h-112 w-100 bg-card"
                 />

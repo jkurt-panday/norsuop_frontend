@@ -24,6 +24,7 @@ import { Badge, StatusBadge } from "@/components/ui/badge";
 import { getEmailRecipients } from "./api";
 import { useBulkEmailOp } from "./mutations";
 import { toast } from "sonner";
+import { escapeHtml } from "@/lib/escapeHtml";
 
 interface EmailRecipient {
   id: number;
@@ -67,15 +68,6 @@ function formatTimeAgo(dateStr?: string | null): string | null {
   if (hours < 24) return `${hours}h ago`;
   const days = Math.floor(hours / 24);
   return `${days}d ago`;
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&")
-    .replace(/</g, "<")
-    .replace(/>/g, ">")
-    .replace(/"/g, "\u0022")
-    .replace(/'/g, "&#039;");
 }
 
 function buildEmailPreviewHtml(
@@ -511,7 +503,7 @@ export function BulkEmailModal({ open, onOpenChange }: BulkEmailModalProps) {
           <div>
             <label className="mb-2 block text-sm font-medium text-foreground">Live Preview</label>
             <div className="overflow-hidden rounded-xl border border-border">
-              <iframe title="Email preview" srcDoc={buildEmailPreviewHtml(emailNote, allRecipients, selectedIds)} className="h-96 w-full bg-card" />
+              <iframe title="Email preview" sandbox="" srcDoc={buildEmailPreviewHtml(emailNote, allRecipients, selectedIds)} className="h-96 w-full bg-card" />
             </div>
           </div>
         </div>

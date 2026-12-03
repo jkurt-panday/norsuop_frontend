@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
+import { escapeHtml } from "@/lib/escapeHtml";
 import {
   Dialog,
   DialogContent,
@@ -208,14 +209,6 @@ const formatFileSize = (bytes?: number) => {
   }
   return `${size.toFixed(2)} ${units[index]}`;
 };
-
-const escapeHtml = (value: string) =>
-  value
-    .replace(/&/g, "&")
-    .replace(/</g, "<")
-    .replace(/>/g, ">")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
 
 const referenceDocumentLabel = (document: SupportingDocument) =>
   document.external_url ? "Google Drive Link" : document.original_filename;
